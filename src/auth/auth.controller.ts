@@ -50,16 +50,16 @@ export class AuthController {
         //return tokens to client
         res.cookie('refresh_token', refresh_token, {
             httpOnly: true,
-            secure: false,
-            sameSite: 'strict',
+            secure: true,
+            sameSite: 'none',
             maxAge: 7 * 24 * 60 * 60 * 1000,
             path: '/auth',
         });
 
         res.cookie('access_token', access_token, {
             httpOnly: true,
-            secure: false,
-            sameSite: 'strict',
+            secure: true,
+            sameSite: 'none',
             maxAge: 15 * 60 * 1000,
             path: '/',
         });
