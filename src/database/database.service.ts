@@ -13,7 +13,7 @@ export class DatabaseService implements OnModuleDestroy {
     constructor(private readonly config: ConfigService) {
         this.pool = new Pool({
             connectionString: this.config.getOrThrow<string>(
-                'DATABASE_URL1',
+                'DATABASE_URL',
             ),
 
             ssl : {
